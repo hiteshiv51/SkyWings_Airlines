@@ -1,1 +1,1 @@
-<?php header("Location: login.php"); exit(); ?>
+<?php header("Location: auth/login.php"); exit(); ?>
