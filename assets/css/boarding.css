@@ -1,0 +1,75 @@
+.bpass {
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(11,31,58,.08);
+  margin-bottom: 24px;
+}
+
+/* Main part of the ticket */
+.bp-main { flex: 1; }
+.bp-head {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  padding: 14px 22px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.bp-airline { font-weight: 800; font-size: 1.2rem; letter-spacing: .5px; }
+.bp-title { font-size: 12px; font-weight: 700; letter-spacing: 2px; opacity: .85; }
+.bp-body { padding: 20px 22px; }
+
+.bp-route { display: flex; align-items: center; margin-bottom: 20px; }
+.bp-code { font-size: 2.6rem; font-weight: 800; color: var(--primary); line-height: 1; }
+.bp-city { font-size: 13px; color: var(--text-secondary); }
+.bp-arrow { flex: 1; position: relative; margin: 0 18px; border-top: 2px dashed var(--border); }
+.bp-arrow span {
+  position: absolute; left: 50%; top: -14px; transform: translateX(-50%);
+  background: var(--surface); padding: 0 8px;
+  color: var(--secondary); font-size: 20px;
+}
+
+.bp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 18px; }
+.bp-label { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--text-secondary); }
+.bp-value { font-weight: 700; font-size: 1.05rem; color: var(--text-primary); }
+.bp-value.big { font-size: 1.4rem; color: var(--secondary); }
+
+/* Tear off stub */
+.bp-stub {
+  width: 220px;
+  position: relative;
+  border-left: 2px dashed var(--border);
+  background: #F8FBFE;
+  padding: 20px;
+  text-align: center;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+.bp-stub::before, .bp-stub::after {
+  content: '';
+  position: absolute; left: -13px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--background);
+}
+.bp-stub::before { top: -12px; }
+.bp-stub::after  { bottom: -12px; }
+
+.qr-box { padding: 8px; background: #fff; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; }
+.bp-pnr { font-size: 1.3rem; font-weight: 800; letter-spacing: 3px; color: var(--primary); }
+
+/* Phones: stub goes below */
+@media (max-width: 767px) {
+  .bpass { flex-direction: column; }
+  .bp-stub { width: auto; border-left: none; border-top: 2px dashed var(--border); }
+  .bp-stub::before, .bp-stub::after { display: none; }
+  .bp-grid { grid-template-columns: repeat(2, 1fr); }
+  .bp-code { font-size: 2rem; }
+}
+
+/* Printing: hide everything except the passes */
+@media print {
+  nav, .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .bpass { box-shadow: none; break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

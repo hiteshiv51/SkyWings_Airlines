@@ -1,0 +1,66 @@
+/* ---------- Hero banner ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  border-radius: 16px;
+  padding: 36px 28px 84px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.hero h1 { color: #fff; font-size: 2rem; margin-bottom: 6px; }
+.hero p  { color: rgba(255,255,255,.8); margin: 0; }
+.hero-plane {
+  position: absolute; right: 30px; top: 10px;
+  font-size: 110px; opacity: .12;
+  transform: rotate(-15deg);
+}
+
+/* ---------- Search card ---------- */
+.search-card { margin: -60px 16px 0; position: relative; z-index: 2; }
+.search-card .form-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 2px; }
+.swap-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--secondary); font-size: 18px; font-weight: 700;
+  transition: transform .2s, background .2s;
+}
+.swap-btn:hover { background: #EAF3FB; transform: rotate(180deg); }
+
+/* ---------- Flight cards ---------- */
+.flight-card { transition: transform .15s, box-shadow .15s; }
+.flight-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(11,31,58,.12) !important; }
+
+.flight-no-badge {
+  display: inline-block; padding: 4px 10px; border-radius: 8px;
+  background: #EAF3FB; color: var(--secondary); font-weight: 700;
+}
+.flight-time { font-size: 1.5rem; font-weight: 700; color: var(--primary); line-height: 1.1; }
+.flight-city { font-size: 13px; color: var(--text-secondary); }
+
+.flight-path { flex: 1; text-align: center; padding: 0 16px; }
+.path-duration { font-size: 12px; color: var(--text-secondary); }
+.path-line { position: relative; border-top: 2px dashed var(--border); margin: 10px 0 6px; }
+.path-line::before, .path-line::after {
+  content: ''; position: absolute; top: -6px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent);
+}
+.path-line::before { left: -4px; }
+.path-line::after  { right: -4px; }
+.path-plane {
+  position: absolute; left: 50%; top: -13px; transform: translateX(-50%);
+  background: var(--surface); padding: 0 6px;
+  color: var(--secondary); font-size: 16px;
+}
+.path-stops { font-size: 11px; color: var(--success); font-weight: 600; }
+
+.price { font-size: 1.5rem; font-weight: 700; color: var(--secondary); }
+
+.seats-badge { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+.seats-ok       { background: #E8F7EE; color: var(--success); }
+.seats-low      { background: #FEF3C7; color: #92400E; }
+.seats-critical { background: #FDECEC; color: var(--error); }
+
+/* ---------- Empty state ---------- */
+.empty-state { text-align: center; padding: 50px 20px; }
+.empty-state .big { font-size: 56px; opacity: .4; }

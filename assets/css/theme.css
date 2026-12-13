@@ -1,0 +1,70 @@
+:root {
+  --primary: #0B1F3A;
+  --secondary: #12489B;
+  --accent: #61B8E8;
+  --sky-top: #749AC4;
+  --sky-mid: #4B74A6;
+  --sky-deep: #264B82;
+  --background: #F3F7FC;
+  --surface: #FFFFFF;
+  --text-primary: #172B4D;
+  --text-secondary: #64748B;
+  --success: #16A34A;
+  --error: #DC2626;
+  --border: #DCE5EF;
+}
+
+body {
+  background-color: var(--background) !important;
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, h5 { color: var(--primary); font-weight: 700; }
+a { color: var(--secondary); text-decoration: none; transition: all 0.2s ease; }
+a:hover { color: var(--primary); }
+.text-muted { color: var(--text-secondary) !important; }
+
+.navbar.bg-dark { background-color: var(--primary) !important; }
+.navbar .nav-link { color: rgba(255,255,255,.8); }
+.navbar .nav-link:hover { color: var(--accent); }
+.navbar-brand { color: #fff !important; font-weight: 700; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+
+.btn-primary {
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(18, 72, 155, 0.28);
+}
+.btn-danger { background-color: var(--error); border-color: var(--error); }
+
+.form-control, .form-select {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.94rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .22rem rgba(97, 184, 232, .25);
+}
+
+.table-dark, .table-dark > th, .table-dark > td {
+  --bs-table-bg: var(--primary);
+  --bs-table-border-color: var(--primary);
+}
+.table-bordered > :not(caption) > * > * { border-color: var(--border); }
+
+.alert-success { background: #E8F7EE; border-color: var(--success); color: var(--success); }
+.alert-danger  { background: #FDECEC; border-color: var(--error);   color: var(--error); }
+
+.progress-bar { background-color: var(--secondary); }
+.card .fs-2 { color: var(--secondary); }
